@@ -1,90 +1,128 @@
-# Mini-Project-2
+# Travel Itinerary Planner (Mini-Project 2)
 
-This is the second major coding project designed to consolidate everything learned in Modules 5 - 7: Back-end Development, Node.js, APIs, React, Router, Hooks, External UI Libraries, and API integration.
+presentation link https://docs.google.com/presentation/d/1MahLsHr5moyzl0AvRJXTkk8QES5lrSPQEMMfhJHgmLg/edit?usp=sharing
 
-## Overview
+This project is a React application that lets a small group plan and review a shared travel itinerary. It consolidates everything from Modules 5–7: React, React Router, Hooks, API-style data fetching, a UI component library (Material UI), and stateful user interactions.
 
-This project is designed to consolidate your knowledge of modern Front-End development using **React**. You will build a Single Page Application (SPA) that demonstrates your ability to manage component-based architecture, client-side routing, and complex state management.
+The app is structured around three main screens:
 
-The goal is to move beyond static pages and simple DOM manipulation (which you did in Mini-Project #1) and create a dynamic, responsive user experience similar to modern commercial web applications.
+- **TripBoard (`/`)** – Overview of the trip and each day’s plan
+- **Day Detail (`/day/:dayId`)** – Focused view of a single day, with an interactive checklist
+- **Edit Trip (`/edit`)** – Simple “admin” view to edit the trip title and notes
 
-Your project should demonstrate clear design thinking, a solid grasp of the React lifecycle (via Hooks), and the ability to integrate external UI libraries.
+---
 
-## Project Goals
+## Features
 
-Your web app should:
+### Trip Board (Home)
 
-* Be built entirely using **React Functional Components**.
-* Utilize **React Router** to create a multi-page experience within a single-page application.
-* Demonstrate appropriate use of **React Hooks** (`useState`, `useEffect`, and optionally `useContext`).
-* Fetch and display data from an **external API** (or complex internal data structure).
-* Integrate a **React UI Library** (e.g., Material UI, React Bootstrap, Chakra UI) for styling and components.
-* Break down the UI into small, reusable **components** with clear parent/child relationships.
-* Be version-controlled using **Git** with meaningful commits and branches.
-* Be clearly explained during a **5–10 minute presentation**.
+- Loads trip metadata and day-by-day plans from `trip-data.json`.
+- Displays:
+  - Trip title (which updates based on user edits)
+  - Subtitle and basic travel info (flight number, arrival, departure)
+  - A 2-column grid of “day cards” (image + short list of events).
+- Each card links to a **Day Detail** route using React Router:
+  - `/day/1`, `/day/2`, `/day/3`, etc.
+- A **Material UI “Edit Trip” button** links to `/edit`.
 
-## Presentation Goals
+### Day Detail
 
-During your presentation, please address the following specific points:
+- Uses `useParams()` to read the `:dayId` from the URL and load the correct day.
+- Fetches `trip-data.json` with `useEffect` and shows:
+  - Trip title
+  - Day label & location (e.g. “Day 3 — Paris”)
+  - Large hero image for that location
+  - A list of events for that day
+- Converts the day’s events into local `events` state with an added `done` flag.
+- Renders the plan as a **checklist**:
+  - Each event has a checkbox
+  - Clicking a checkbox toggles `done`
+  - Completed items appear gray and crossed out
 
-1.  **Process:** What was your requirements gathering and design process? (Show your wireframes/Figma).
-2.  **Overview:** Give a high-level overview of your application and its features.
-3.  **Data:** Where does your data come from? How does the application process and display it?
-4.  **Interaction:** How does the user interact with your application?
-5.  **Architecture:**
-    * How did you structure/break up your components?
-6.  **Hooks:** What kinds of React hooks have you used (e.g., state, context, effect, navigate) and how?
-7.  **Tools:** What external tools or libraries have you used (e.g., Axios, MUI)? Why did you choose them?
-8.  **Future:** How might you extend the features of your application in the future?
+This turns the itinerary into a small, day-level to-do list.
 
-## Minimum Viable Project (MVP)
+### Edit Trip
 
-Your project must include:
+- Built with **Material UI** components:
+  - `Container`, `Typography`, `TextField`, `Button`, `Snackbar`, `Alert`
+- Controlled form fields using `useState`:
+  - Trip title
+  - Trip notes (multiline)
+- On **Save**:
+  - Trip title and notes are saved to `localStorage` under `"trip-info"`.
+  - A success Snackbar appears (“Trip details saved!”).
+- On page load, `useEffect` reads from `localStorage`:
+  - Pre-fills the form with any existing title/notes.
+- The **TripBoard** also reads from `localStorage`, so:
+  - The main trip heading updates to the saved title.
+  - The saved notes appear under the title as a shared group note.
 
-- [ ] A **design plan** (wireframe, sketch, or Figma link)
-- [ ] A functional **React application** (created via Vite)
-- [ ] At least **three distinct routes** (pages) navigable via React Router
-- [ ] Proper usage of `useState` to manage application data
-- [ ] Proper usage of `useEffect` to handle side effects (like API calls)
-- [ ] Integration of a **UI Component Library** (MUI, Bootstrap, etc.)
-- [ ] **Fetched data** displayed dynamically on the UI
-- [ ] Proper **Git version control** (meaningful commits, repository hosted on GitHub)
-- [ ] Minimum 2 Branches, merged into **main** via **Pull Requests**
-- [ ] A **5–10 minute presentation** explaining your app, process, and code
+---
 
-## Optional Enhancements (Stretch Goals)
+## React Concepts Used
 
-Not required, but these can elevate your project and score:
+- **Functional Components** only
+- **React Router**:
+  - `BrowserRouter`, `Routes`, `Route`
+  - Dynamic route params via `useParams()` for `/day/:dayId`
+- **Hooks**:
+  - `useState` for component state (trip data, days, events, form fields, loading, errors, and success flags)
+  - `useEffect` for:
+    - Fetching `trip-data.json`
+    - Loading persisted trip info from `localStorage`
+- **State & Data Flow**:
+  - Trip and day data fetched once, then passed/rendered in appropriate components.
+  - Events array cloned into local state so the checklist can be mutated without changing the source JSON.
 
-- **Global State Management:** Use `useContext` to avoid "prop-drilling" across multiple levels.
-- **Custom Hooks:** Extract repetitive logic into your own custom hooks.
-- **Dynamic Routing:** Use URL parameters (e.g., `/product/:id`) to render detailed views for specific items.
-- **Form Handling:** Complex form validation or controlled components.
-- **Deployment:** Host your app live on Vercel, Netlify, or GitHub Pages.
+---
 
-## Rubric
+## UI / Styling
 
-The project is graded out of **10 points** based on the following criteria:
+- **Material UI (MUI)**:
+  - Theme + `CssBaseline` wrapped in `ThemeProvider` (dark mode palette).
+  - `Container` and `Typography` for layout and text on the Edit page.
+  - `TextField` for controlled form inputs.
+  - `Button` for actions (e.g. “Save Changes”, “Edit Trip”).
+  - `Snackbar` and `Alert` for user feedback after saving.
+- **Custom CSS / inline styles**:
+  - Simple layout and spacing on the TripBoard grid and Day Detail view.
+  - Responsive card grid for days.
 
-| Category | Description |
-| :--- | :--- |
-| **Design & Planning** | Evidence of requirements gathering, wireframes (Figma/Sketches), and component hierarchy planning prior to coding. |
-| **Functionality** | The application runs without errors, navigation works correctly, and the app meets the objectives defined in your scope. |
-| **Code Quality** | Code is tidy, logical, and well-structured. avoids repetition (DRY), and components are small and focused. |
-| **React Concepts** | Correct implementation of Functional Components, Hooks (`useState`, `useEffect`), and Routing. |
-| **UI/UX** | Application is visually attractive, responsive, and makes good use of the chosen UI library. |
-| **Presentation** | Engaging 5–10 minute delivery that clearly answers the presentation questions listed above. |
+---
 
-| Score | Description |
-| :--- | :--- |
-| 10 points | Fully functional, original application that meets all objectives, uses well structured code and includes evidence of design/requirements planning |
-| 8–9 points | Mostly functional application covering main objectives, with tidy code and evidence of planning |
-| 7 points | Minimal planning/design, application includes core features with some attempts at well structured code |
-| 6 points or below | Reliance on code copied from elsewhere, important features incomplete, mostly messy/unstructured code, no design process |
+## Data Source
 
-## Tips for Success
+The app currently uses a JSON file to simulate an API:
 
-* **Think in React:** Before coding, draw a box around every component in your design. Decide what is a parent, what is a child, and where the "State" should live.
-* **Don't Over-complicate:** A simple, working app is better than a complex, broken one. Aim for 8–10 hours of effort.
-* **Console is your Friend:** Keep your browser developer tools (and React Dev Tools extension) open to watch for errors and log your data flow.
-* **Read the Docs:** React and Material UI/Bootstrap have excellent documentation. Refer to them often.
+- `public/trip-data.json` contains:
+  - `trip`: basic trip metadata
+  - `days`: array of day entries, each with:
+    - `id`, `label`, `location`, `imageUrl`
+    - `events`: array of `{ time, title }`
+
+In a future version this could be replaced with a real backend/API, but the React code is already structured to fetch and consume data as if it were an external API.
+
+---
+
+## Design & Planning
+
+- Trip structure and feature set were based on a real family trip to Paris:
+  - Shared notes, calendars, tickets, and maps were combined into a single interface.
+- **Component planning**:
+  - `App` handles routing.
+  - `TripBoard` shows an overview and navigation to each day.
+  - `DayDetail` handles a focused daily view and interactive checklist.
+  - `EditTrip` focuses on simple “admin” editing of high-level trip info.
+- Wireframing:
+  - A simple layout was planned first (title + card grid + detail page),
+    then refined into the current three-page structure.
+
+---
+
+## How to Run the Project
+
+Clone the repo:
+
+   ```bash
+   git clone <your-repo-url>
+   cd travel-itinerary
