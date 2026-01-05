@@ -55,7 +55,24 @@ console.log('Selected day:', foundDay);
 
       <p>Trip title: {trip ? trip.title : 'no trip yet'}</p>
 
-      {/* RENDER DAY HERE */}
+      <p>Day: {day ? `${day.label} — ${day.location}` : 'no day yet'}</p>
+
+      {day && (
+  <img
+    src={day.imageUrl}
+    alt={day.location}
+    style={{
+      width: '100%',
+      maxWidth: '700px',
+      borderRadius: '16px',
+      marginTop: '1rem',
+      maxHeight: '350px',
+      objectFit: 'cover',
+    }}
+  />
+)}
+
+
     </main>
   );
 }
