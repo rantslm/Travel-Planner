@@ -71,6 +71,18 @@ console.log('Selected day:', foundDay);
     }}
   />
 )}
+    {day && (
+      <div style={{ marginTop: '1.5rem' }}>
+        <h3>Plan for this day</h3>
+        <ul style={{ marginTop: '0.75rem', paddingLeft: '1.25rem' }}>
+          {day.events.map((ev, index) => (
+            <li key={index}>
+              <strong>{ev.time}</strong> — {ev.title}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
 
 
     </main>
