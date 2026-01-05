@@ -63,6 +63,15 @@ export default function DayDetail() { // get the dayId from the URL
     return <main style={{ padding: '2rem', color: 'white' }}>{error}</main>;
   }
 
+  // Toggle the done flag for a single event (by index)
+  function toggleEventDone(index) {
+    setEvents(prev =>
+      prev.map((ev, i) =>
+        i === index ? { ...ev, done: !ev.done } : ev
+      )
+    );
+  }
+
   // MAIN CONTENT RENDERING
   return (
     <main style={{ padding: '2rem', color: 'white' }}>
@@ -100,13 +109,15 @@ export default function DayDetail() { // get the dayId from the URL
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.5rem 0',
+            color: ev.done ? '#aaa' : 'white', // gray out if done
+            textDecoration: ev.done ? 'line-through' : 'none', // strike through if done
       }}
     >
         {/* Checkbox reflects done state */}
         <input
         type="checkbox"
         checked={ev.done}
-        readOnly
+        onChange={() => toggleEventDone(index)}
         />
         <span>
             <strong style={{ marginRight: '0.5rem' }}>{ev.time}</strong>
