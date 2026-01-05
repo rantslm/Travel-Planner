@@ -1,7 +1,26 @@
-import { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
+
+
 export default function TripBoard() {
+    const [tripTitle, setTripTitle] = useState('Paris Adventure');
+    const [tripNotes, setTripNotes] = useState('');
+
+
+  useEffect(() => {
+  const saved = JSON.parse(localStorage.getItem('trip-info'));
+
+  if (saved?.title) {
+    setTripTitle(saved.title);
+  }
+
+  if (saved?.notes) {
+    setTripNotes(saved.notes);
+  }
+}, []);
+
+
   const [trip, setTrip] = useState(null);
   const [days, setDays] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -34,7 +53,7 @@ export default function TripBoard() {
   if (loading) {
     return (
       <main style={{ padding: '2rem', color: 'white' }}>
-        <h1>Travel Itinerary</h1>
+        <h1>{tripTitle}</h1>
         <p>Loading trip...</p>
       </main>
     );
@@ -43,7 +62,7 @@ export default function TripBoard() {
   if (error) {
     return (
       <main style={{ padding: '2rem', color: 'white' }}>
-        <h1>Travel Itinerary</h1>
+        <h1>{tripTitle}</h1>
         <p>{error}</p>
       </main>
     );
@@ -51,7 +70,8 @@ export default function TripBoard() {
 
   return (
     <main style={{ padding: '2rem', color: 'white' }}>
-      <h1>{trip?.title}</h1>
+      <h1>{tripTitle}</h1>
+      {tripNotes && (<p style={{ maxWidth: '700px', marginTop: '0.5rem' }}>{tripNotes}</p>)}
       <p>{trip?.subtitle}</p>
       <p>
         Flight #: {trip?.flightNumber} · Arrival: {trip?.arrival} · Departure:{' '}

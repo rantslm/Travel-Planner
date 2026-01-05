@@ -31,8 +31,7 @@ export default function EditTrip() {
     </Typography>
     
     <Typography variant="body1" sx={{ mb: 2 }}>
-        Update the details for your Paris adventure here. In the final version,
-        you&apos;ll be able to tweak the trip name, dates, and notes for your group,
+        Update the details for your Paris adventure here. 
     </Typography>
 
     <TextField
