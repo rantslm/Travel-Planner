@@ -6,6 +6,7 @@ export default function DayDetail() {
 
   const [trip, setTrip] = useState(null);
   const [day, setDay] = useState(null);
+  const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -25,8 +26,10 @@ export default function DayDetail() {
 
         setTrip(data.trip);
         const foundDay = data.days.find(d => String(d.id) === String(dayId));
-setDay(foundDay || null);
-console.log('Selected day:', foundDay);
+        setDay(foundDay || null);
+        setEvents(foundDay?.events || []);
+console.log('Events state:', foundDay?.events);
+
 
       } catch (err) {
         console.error(err);
