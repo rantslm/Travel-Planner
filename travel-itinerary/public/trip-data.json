@@ -1,0 +1,57 @@
+{
+  "trip": {
+    "id": "paris-2026",
+    "title": "Paris Adventure",
+    "subtitle": "Girls Trip",
+    "flightNumber": "AF 345",
+    "arrival": "March 10, 2026",
+    "departure": "March 14, 2026"
+  },
+  "days": [
+    {
+      "id": 1,
+      "label": "Day 1",
+      "location": "Paris",
+      "imageUrl": "https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg",
+      "events": [
+        { "time": "09:00", "title": "Hotel check-in" },
+        { "time": "11:00", "title": "Walk to the Eiffel Tower" },
+        { "time": "14:00", "title": "Picnic under the tower" },
+        { "time": "19:30", "title": "Seine River Cruise at sunset" }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Day 2",
+      "location": "Paris",
+      "imageUrl": "https://images.pexels.com/photos/2675266/pexels-photo-2675266.jpeg",
+      "events": [
+        { "time": "10:00", "title": "Explore the Louvre Museum" },
+        { "time": "14:30", "title": "Visit L'Arc de Triomphe" },
+        { "time": "17:00", "title": "Stroll along the Champs-Élysées" }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Day 3",
+      "location": "Paris",
+      "imageUrl": "https://images.pexels.com/photos/3411135/pexels-photo-3411135.jpeg",
+      "events": [
+        { "time": "09:00", "title": "Disneyland Paris day trip" },
+        { "time": "18:30", "title": "Dinner at L'Avant Comptoir de la Mer" }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Day 4",
+      "location": "Paris",
+      "imageUrl": "https://images.pexels.com/photos/13692199/pexels-photo-13692199.jpeg",
+      "events": [
+        { "time": "09:30", "title": "Tour Palais Garnier" },
+        { "time": "12:00", "title": "Visit Notre-Dame Cathedral area" },
+        { "time": "14:30", "title": "Palace of Versailles day visit" },
+        { "time": "20:00", "title": "Farewell dinner in central Paris" }
+      ]
+    }
+  ]
+}
