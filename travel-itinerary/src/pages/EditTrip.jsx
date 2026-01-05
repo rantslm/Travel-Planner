@@ -1,8 +1,10 @@
 // src/pages/EditTrip.jsx
-import React from 'react';
-import { Container, Typography } from '@mui/material';
+import React, { useState } from 'react';
+import { Container, Typography, TextField } from '@mui/material';
 
 export default function EditTrip() {
+    const [tripTitle, setTripTitle] = useState('Paris Adventure');
+    const [tripNotes, setTripNotes] = useState('');
     return (
     <Container
     maxWidth="md"
@@ -17,6 +19,24 @@ export default function EditTrip() {
                 Update the details for your Paris adventure here. In the final version,
                 you&apos;ll be able to tweak the trip name, dates, and notes for your group,
                 </Typography>
+
+                <TextField
+                label="Trip title"
+                fullWidth
+                margin="normal"
+                value={tripTitle}
+                onChange={(e) => setTripTitle(e.target.value)}
+                />
+                <TextField
+                label="Trip notes"
+                fullWidth
+                margin="normal"
+                multiline
+                minRows={4}
+                value={tripNotes}
+                onChange={(e) => setTripNotes(e.target.value)}
+                />
+
                 </Container>
 );
 }
