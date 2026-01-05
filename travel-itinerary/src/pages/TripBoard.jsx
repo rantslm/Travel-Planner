@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
-
+import { Button } from '@mui/material';
 
 export default function TripBoard() {
     const [tripTitle, setTripTitle] = useState('Paris Adventure');
@@ -72,6 +71,16 @@ export default function TripBoard() {
     <main style={{ padding: '2rem', color: 'white' }}>
       <h1>{tripTitle}</h1>
       {tripNotes && (<p style={{ maxWidth: '700px', marginTop: '0.5rem' }}>{tripNotes}</p>)}
+      <div style={{ marginTop: '1rem' }}>
+  <Button
+    variant="contained"
+    component={Link}
+    to="/edit"
+  >
+    Edit Trip
+  </Button>
+</div>
+
       <p>{trip?.subtitle}</p>
       <p>
         Flight #: {trip?.flightNumber} · Arrival: {trip?.arrival} · Departure:{' '}
