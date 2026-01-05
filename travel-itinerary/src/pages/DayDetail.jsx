@@ -41,10 +41,6 @@ export default function DayDetail() { // get the dayId from the URL
                 done: false, // add a checkbox flag
             }))
         );
-        console.log('Initialized events with done flag:', (foundDay?.events || []).map(ev => ({ ...ev, done: false })));
-
-
-
 
       } catch (err) {
         console.error(err);
@@ -97,15 +93,30 @@ export default function DayDetail() { // get the dayId from the URL
         <h3>Plan for this day</h3>
         <ul style={{ marginTop: '0.75rem', paddingLeft: '1.25rem' }}>
           {events.map((ev, index) => (
-            <li key={index}>
-              <strong>{ev.time}</strong> — {ev.title}
+            <li
+            key={index}
+            style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.5rem 0',
+      }}
+    >
+        {/* Checkbox reflects done state */}
+        <input
+        type="checkbox"
+        checked={ev.done}
+        readOnly
+        />
+        <span>
+            <strong style={{ marginRight: '0.5rem' }}>{ev.time}</strong>
+            {ev.title}
+            </span>
             </li>
           ))}
         </ul>
       </div>
     )}
-
-
     </main>
   );
 }
