@@ -35,7 +35,15 @@ export default function DayDetail() { // get the dayId from the URL
         // save the selected day to state
         setDay(foundDay || null);
         // copy events to local state so UI changes wont affect original data
-        setEvents(foundDay?.events || []);
+        setEvents(
+            (foundDay?.events || []).map(ev => ({
+                ...ev,
+                done: false, // add a checkbox flag
+            }))
+        );
+        console.log('Initialized events with done flag:', (foundDay?.events || []).map(ev => ({ ...ev, done: false })));
+
+
 
 
       } catch (err) {
