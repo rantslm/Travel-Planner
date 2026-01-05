@@ -1,5 +1,5 @@
 // src/pages/EditTrip.jsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Container, Typography, TextField, Button, Snackbar, Alert } from '@mui/material';
 
 
@@ -7,6 +7,17 @@ export default function EditTrip() {
     const [tripTitle, setTripTitle] = useState('Paris Adventure');
     const [tripNotes, setTripNotes] = useState('');
     const [saved, setSaved] = useState(false); // state to control snackbar visibility
+
+    // Load saved trip info when the page first opens
+    useEffect(() => {
+        const saved = JSON.parse(localStorage.getItem('trip-info'));
+        
+        if (saved) {
+            setTripTitle(saved.title || 'Paris Adventure');
+            setTripNotes(saved.notes || '');
+  }
+}, []);
+
 
     return (
     <Container
@@ -45,11 +56,18 @@ export default function EditTrip() {
     variant="contained"
     sx={{ mt: 2 }}
     onClick={() => {
-    console.log('Saving trip...');
-    console.log('Title:', tripTitle);
-    console.log('Notes:', tripNotes);
-    setSaved(true);
-    }}
+        const data = {
+            title: tripTitle,
+            notes: tripNotes,
+  };
+
+  localStorage.setItem('trip-info', JSON.stringify(data));
+
+  console.log('Saved trip info:', data);
+
+  setSaved(true);
+}}
+
     >
     Save Changes
     </Button>
